@@ -1,0 +1,397 @@
+:root {
+  color-scheme: light;
+  --accent: #fd520f;
+  --paper: #fff;
+  --font-mono: "Share Tech Mono", "Courier New", monospace;
+  --muted-ink: #a19694;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+  background: var(--paper);
+}
+
+body {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.viewport {
+  display: grid;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  place-items: center;
+  background: var(--paper);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  background: var(--paper);
+}
+
+
+
+.mosaic,
+.tile {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tile {
+  inset: auto;
+  overflow: hidden;
+  background: #f3f2f0;
+}
+
+.tile video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.tile--audience video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 23.438cqh;
+  height: 29.653cqw;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.tile--coke { left: 1.667%; top: 3.027%; width: 17.708%; height: 33.30%; }
+.tile--beach { left: 20.972%; top: 3.027%; width: 20.625%; height: 21.68%; }
+.tile--sunset { left: 42.708%; top: 3.027%; width: 16.458%; height: 30.96%; }
+.tile--car { left: 60.347%; top: 3.027%; width: 20.000%; height: 30.86%; }
+.tile--portrait { left: 81.667%; top: 3.027%; width: 16.458%; height: 30.86%; }
+.tile--drawing { left: 1.667%; top: 38.672%; width: 17.708%; height: 36.96%; }
+.tile--neon-city { left: 20.972%; top: 26.074%; width: 15.208%; height: 28.42%; }
+.tile--temple { left: 37.431%; top: 26.074%; width: 4.167%; height: 9.375%; }
+.tile--walkway { left: 37.431%; top: 36.230%; width: 18.333%; height: 34.375%; }
+.tile--meter { left: 81.667%; top: 35.645%; width: 16.458%; height: 30.762%; }
+.tile--dog { left: 20.972%; top: 56.152%; width: 15.208%; height: 19.531%; }
+.tile--festival { left: 1.667%; top: 77.344%; width: 17.708%; height: 18.75%; }
+.tile--dosa { left: 20.972%; top: 77.344%; width: 12.083%; height: 18.75%; }
+.tile--motorcycle { left: 33.889%; top: 77.344%; width: 5.694%; height: 10.059%; }
+.tile--cards { left: 33.889%; top: 88.965%; width: 5.694%; height: 9.668%; }
+.tile--audience { left: 40.486%; top: 72.656%; width: 29.653%; height: 23.438%; }
+.tile--prayer-flags { left: 71.736%; top: 68.262%; width: 26.389%; height: 27.832%; }
+
+
+.intro {
+  position: absolute;
+  z-index: 2;
+  top: 36.816%;
+  left: 57.986%;
+  width: 30%;
+  color: var(--accent);
+}
+
+.landing-title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: clamp(16px, min(3.333cqw, 4.6875cqh), 48px);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+.landing-title span {
+  white-space: nowrap;
+}
+
+.primary-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: min(1.7cqw, 2.39cqh);
+  margin-top: min(2.75cqw, 3.867cqh);
+  font-size: clamp(12px, min(1.667cqw, 2.344cqh), 24px);
+  line-height: 1.2;
+}
+
+.primary-links a,
+.back-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.055em;
+  text-underline-offset: 0.25em;
+  transition: color 140ms ease, text-decoration-thickness 140ms ease;
+}
+
+.primary-links a:hover,
+.back-link:hover {
+  color: #cf3d00;
+  text-decoration-thickness: 0.1em;
+}
+
+.primary-links a:focus-visible,
+.back-link:focus-visible,
+.home-link:focus-visible,
+.social-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Contact page */
+.contact-page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  container-type: size;
+  background: var(--paper);
+  color: var(--accent);
+}
+
+.about-page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  container-type: size;
+  background: var(--paper);
+  color: var(--accent);
+}
+
+.about-copy {
+  position: absolute;
+  top: 10.9cqh;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  margin: 0;
+  color: #d0c7c6;
+  font-size: clamp(16px, min(2.222cqw, 3.125cqh), 24px);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 1.2;
+}
+
+.about-copy span {
+  color: var(--accent);
+}
+
+.about-title {
+  position: absolute;
+  z-index: 1;
+  left: -0.45cqw;
+  bottom: -24cqh;
+  margin: 0;
+  color: transparent;
+  font-family: "Afacad", sans-serif;
+  font-size: clamp(200px, min(35.185cqw, 49.479cqh), 380px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  -webkit-text-stroke: 1px var(--accent);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.home-link {
+  position: absolute;
+  z-index: 3;
+  top: 2.9cqh;
+  left: 2cqw;
+  color: var(--accent);
+  font-size: clamp(16px, min(2.222cqw, 3.125cqh), 24px);
+  line-height: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.contact-socials {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.social-link {
+  position: absolute;
+  display: flex;
+  width: 23.9cqw;
+  height: 5.86cqh;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--muted-ink);
+  font-size: clamp(16px, min(2.222cqw, 3.125cqh), 24px);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.social-link:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.social-link--linkedin,
+.social-link--whatsapp {
+  top: 29.7cqh;
+}
+
+.social-link--gmail,
+.social-link--instagram {
+  top: 52.86cqh;
+}
+
+.social-link--linkedin,
+.social-link--gmail {
+  left: 9.55cqw;
+}
+
+.social-link--whatsapp,
+.social-link--instagram {
+  right: 9.55cqw;
+}
+
+.social-icon {
+  display: block;
+  width: min(2.6cqw, 28px);
+  height: min(2.6cqw, 28px);
+  flex: 0 0 auto;
+}
+
+.telephone-wrap {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: min(17.6cqw, 170px);
+  height: min(62.5cqh, 480px);
+  transform: translateX(-50%);
+}
+
+.telephone-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.telephone-cord {
+  fill: none;
+  stroke: #b7acab;
+  stroke-width: 1.2;
+}
+
+.receiver-wire {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.25;
+}
+
+.receiver-earpiece {
+  fill: var(--accent);
+  stroke: #b7acab;
+  stroke-width: 1;
+}
+
+.telephone-wrap:hover .telephone-receiver {
+  animation: receiver-drop 780ms cubic-bezier(0.2, 0.78, 0.25, 1) both;
+}
+
+@keyframes receiver-drop {
+  0%,
+  100% { transform: translateY(0); }
+  35% { transform: translateY(16px); }
+  68% { transform: translateY(9px); }
+}
+
+.contact-title {
+  position: absolute;
+  z-index: 2;
+  left: -0.45cqw;
+  bottom: -23cqh;
+  margin: 0;
+  color: transparent;
+  font-family: "Afacad", sans-serif;
+  font-size: clamp(180px, min(31.48cqw, 44.27cqh), 340px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  -webkit-text-stroke: 1px var(--accent);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The other links are React routes whose finished layouts will follow their references. */
+.placeholder-page {
+  display: grid;
+  width: 100vw;
+  min-height: 100vh;
+  padding: 4vw;
+  color: var(--accent);
+  place-content: center;
+  text-align: center;
+}
+
+.placeholder-page section {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+}
+
+.placeholder-page h1 {
+  margin: 0;
+  font-size: clamp(36px, 3.333vw, 48px);
+  font-weight: 400;
+}
+
+.placeholder-page p,
+.placeholder-page .back-link {
+  margin: 0;
+  font-size: clamp(18px, 1.667vw, 24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .telephone-wrap:hover .telephone-receiver {
+    animation: none;
+  }
+}
